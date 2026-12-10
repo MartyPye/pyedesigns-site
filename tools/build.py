@@ -50,7 +50,7 @@ DETAILS = f"""<div class="card">
 <dl class="contact">
   <dt>Company</dt><dd>{LEGAL}</dd>
   <dt>Founder</dt><dd>Marty Pye</dd>
-  <dt>Business</dt><dd>Software development and App Store publishing</dd>
+  <dt>What we make</dt><dd>iPhone and iPad apps</dd>
   <dt>Products</dt><dd><a href="https://{DOMAIN}/swingjournal/">SwingJournal</a> for iPhone and iPad</dd>
   <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
   <dt>Website</dt><dd><a href="https://{DOMAIN}/">{DOMAIN}</a></dd>
