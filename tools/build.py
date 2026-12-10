@@ -28,14 +28,14 @@ def page(path, title, desc, current, body):
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="{root}"><img src="{root}assets/mark.svg" alt=""><span>{COMPANY}</span></a>
-<nav class="main" aria-label="Main">{nav("swingjournal/","SwingJournal","app")}{nav("about/","About","about")}{nav("support/","Support","support")}{nav("contact/","Contact","contact")}</nav>
+<nav class="main" aria-label="Main">{nav("about/","About","about")}{nav("swingjournal/","SwingJournal","app")}{nav("support/","Support","support")}{nav("contact/","Contact","contact")}</nav>
 </div></header>
 <main><div class="wrap">
 {body}
 </div></main>
 <footer class="site"><div class="wrap">
 <div>&copy; {YEAR} {LEGAL}. All rights reserved.<br>Apps for iPhone and iPad.</div>
-<nav aria-label="Footer"><a href="{root}swingjournal/">SwingJournal</a><a href="{root}about/">About</a><a href="{root}support/">Support</a><a href="{root}contact/">Contact</a><a href="{root}privacy/">Privacy policy</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
+<nav aria-label="Footer"><a href="{root}about/">About</a><a href="{root}swingjournal/">SwingJournal</a><a href="{root}support/">Support</a><a href="{root}contact/">Contact</a><a href="{root}privacy/">Privacy policy</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
 </div></footer>
 </body>
 </html>
