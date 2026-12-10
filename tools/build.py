@@ -1,10 +1,10 @@
 import os, sys
 OUT = sys.argv[1]
-EMAIL = "support@pyedesigns.com"
+EMAIL = "support@pyedesigns.net"
 LEGAL = "Pye Designs LLC"
 COMPANY = "Pye Designs"
 YEAR = "2026"
-DOMAIN = "itspyedesign.com"
+DOMAIN = "pyedesigns.net"
 
 def page(path, title, desc, current, body):
     depth = path.count("/")
@@ -12,6 +12,8 @@ def page(path, title, desc, current, body):
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ""
         return f'<a href="{root}{href}"{cur}>{label}</a>'
+    # Canonical links point search engines at the new domain while the old one forwards here.
+    canonical = "" if path == "404.html" else f'<link rel="canonical" href="https://{DOMAIN}/{path + "/" if path else ""}">\n'
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -19,7 +21,7 @@ def page(path, title, desc, current, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+{canonical}<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}assets/site.css">
 </head>
@@ -69,7 +71,7 @@ home = f"""
 <dl class="contact">
   <dt>Company</dt><dd>{LEGAL}</dd>
   <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
-  <dt>Web</dt><dd>{DOMAIN}</dd>
+  <dt>Web</dt><dd><a href="https://{DOMAIN}/">{DOMAIN}</a></dd>
 </dl>
 </div>
 """
