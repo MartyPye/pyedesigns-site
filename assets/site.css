@@ -71,3 +71,7 @@ footer.site a{color:var(--label2)}
   .product{flex-direction:column;align-items:flex-start}
   main{padding:36px 0 56px}
 }
+.banner{display:block;width:100%;height:auto;border-radius:var(--r);margin-top:36px}
+.steps{padding-left:1.3em;max-width:42em}
+.steps li{margin-bottom:.7em}
+.steps strong{font-weight:600}

@@ -28,14 +28,14 @@ def page(path, title, desc, current, body):
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="{root}"><img src="{root}assets/mark.svg" alt=""><span>{COMPANY}</span></a>
-<nav class="main" aria-label="Main">{nav("swingjournal/","SwingJournal","app")}{nav("support/","Support","support")}{nav("privacy/","Privacy","privacy")}</nav>
+<nav class="main" aria-label="Main">{nav("about/","About","about")}{nav("swingjournal/","SwingJournal","app")}{nav("support/","Support","support")}{nav("contact/","Contact","contact")}</nav>
 </div></header>
 <main><div class="wrap">
 {body}
 </div></main>
 <footer class="site"><div class="wrap">
-<div>&copy; {YEAR} {LEGAL}. All rights reserved.</div>
-<nav aria-label="Footer"><a href="{root}swingjournal/">SwingJournal</a><a href="{root}support/">Support</a><a href="{root}privacy/">Privacy policy</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
+<div>&copy; {YEAR} {LEGAL}. All rights reserved.<br>Apps for iPhone and iPad.</div>
+<nav aria-label="Footer"><a href="{root}about/">About</a><a href="{root}swingjournal/">SwingJournal</a><a href="{root}support/">Support</a><a href="{root}contact/">Contact</a><a href="{root}privacy/">Privacy policy</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
 </div></footer>
 </body>
 </html>
@@ -45,6 +45,17 @@ def page(path, title, desc, current, body):
         full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(html)
+
+DETAILS = f"""<div class="card">
+<dl class="contact">
+  <dt>Company</dt><dd>{LEGAL}</dd>
+  <dt>Founder</dt><dd>Marty Pye</dd>
+  <dt>Business</dt><dd>Software development and App Store publishing</dd>
+  <dt>Products</dt><dd><a href="https://{DOMAIN}/swingjournal/">SwingJournal</a> for iPhone and iPad</dd>
+  <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
+  <dt>Website</dt><dd><a href="https://{DOMAIN}/">{DOMAIN}</a></dd>
+</dl>
+</div>"""
 
 home = f"""
 <div class="eyebrow">Software studio</div>
@@ -60,20 +71,21 @@ home = f"""
   </div>
 </div>
 
-<h2>About {COMPANY}</h2>
-<div class="prose">
-<p>{LEGAL} is an independent software company. We build apps for people with a specific need that general-purpose tools don't quite meet, starting with competitive tennis players who want to remember what works.</p>
-<p>Our apps are native, quiet and private by default. No accounts, no ads, no tracking. Your data lives on your devices and in your own iCloud.</p>
+<h2>What we do</h2>
+<div class="grid features">
+  <div class="card"><h3>Native apps for Apple devices</h3><p>We design and build apps for iPhone and iPad in Swift and SwiftUI, using Apple's own frameworks and nothing else.</p></div>
+  <div class="card"><h3>Private by default</h3><p>No accounts, no ads and no tracking. Your data stays on your devices and in your own iCloud, where we can't see it.</p></div>
+  <div class="card"><h3>Focused on one job</h3><p>Each app solves one specific problem well, for people that general-purpose tools don't quite serve.</p></div>
 </div>
 
-<h2>Contact</h2>
-<div class="card">
-<dl class="contact">
-  <dt>Company</dt><dd>{LEGAL}</dd>
-  <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
-  <dt>Web</dt><dd><a href="https://{DOMAIN}/">{DOMAIN}</a></dd>
-</dl>
+<h2>About {COMPANY}</h2>
+<div class="prose">
+<p>{LEGAL} is an independent software company that publishes apps on the App Store. Our first app is SwingJournal, a private journal for competitive tennis players who want to remember what works against every opponent.</p>
+<p><a href="about/">More about us</a></p>
 </div>
+
+<h2>Company details</h2>
+{DETAILS}
 """
 page("", f"{COMPANY}", f"{COMPANY} makes small, focused, private apps for iPhone and iPad, including SwingJournal, a tennis journal.", "home", home)
 
@@ -95,7 +107,19 @@ app = f"""
   <span class="pill">Coming soon to the App Store</span>
 </div>
 
+<img class="banner" src="../assets/swingjournal-opponent.jpg" alt="SwingJournal on iPhone showing a player's head-to-head record and scouting notes" width="1600" height="1067">
+<p class="small" style="margin-top:8px">Shown with sample data.</p>
+
 <div class="grid features">{fhtml}</div>
+
+<h2>How it works</h2>
+<ol class="steps">
+  <li><strong>Add the session ahead of time.</strong> Pick the players, date, venue, surface and format for a match or a practice.</li>
+  <li><strong>Prep before you play.</strong> Write your game plan, with what you already know about your opponent right beside it.</li>
+  <li><strong>Take quick notes at the court.</strong> Enter the score and a few thoughts while they're fresh.</li>
+  <li><strong>Review at home.</strong> Note what worked, what to improve and the lesson to carry into the next match.</li>
+</ol>
+
 
 <h2>Pricing</h2>
 <p class="muted">Every new journal starts with a free 14-day trial of everything. After that, keep using SwingJournal for free with up to 10 players and 5 sessions, or subscribe to SwingJournal Pro for no limits.</p>
@@ -108,6 +132,33 @@ app = f"""
 <div class="actions" style="margin-top:28px"><a class="btn" href="../support/">Get support</a><a class="btn ghost" href="../privacy/">Privacy policy</a></div>
 """
 page("swingjournal", "SwingJournal, a private tennis journal", "SwingJournal is a private tennis journal for iPhone and iPad by Pye Designs: know every opponent, prep before you play and review after.", "app", app)
+
+about = f"""
+<div class="eyebrow">About</div>
+<h1>A small studio making focused apps</h1>
+<p class="lede">{LEGAL} designs, builds and publishes apps for iPhone and iPad. It was founded by Marty Pye.</p>
+<div class="prose">
+<h2>What we believe</h2>
+<p>Good software does one thing well and stays out of your way. We'd rather make a small app that a group of people really relies on than a big one that tries to serve everyone.</p>
+<p>We also think your data is yours. Our apps don't need an account, don't show ads and don't track you. What you write stays on your devices and in your own private iCloud.</p>
+<h2>Our apps</h2>
+<p><a href="../swingjournal/">SwingJournal</a> is a private tennis journal for players who compete: league, tournament, high school, college and junior players. It keeps every opponent's head-to-head and scouting notes in one place, with prep before each match and a review after. It is coming soon to the App Store.</p>
+<h2>How we work</h2>
+<p>Our apps are native, built with Apple's own frameworks, and follow Apple's design and privacy guidelines. Purchases are handled by Apple through the App Store, and we offer support by email for everything we publish.</p>
+</div>
+<h2>Company details</h2>
+{DETAILS}
+"""
+page("about", f"About, {COMPANY}", f"About {LEGAL}, an independent software company making private, focused apps for iPhone and iPad.", "about", about)
+
+contact = f"""
+<div class="eyebrow">Contact</div>
+<h1>Get in touch</h1>
+<p class="lede">For support, questions about our apps, business enquiries or press, email us. A real person reads every message and replies, usually within two business days.</p>
+<div class="actions" style="margin:8px 0 28px"><a class="btn" href="mailto:{EMAIL}">Email {EMAIL}</a><a class="btn ghost" href="../support/">Help with SwingJournal</a></div>
+{DETAILS}
+"""
+page("contact", f"Contact, {COMPANY}", f"Contact {LEGAL}.", "contact", contact)
 
 faqs = [
  ("Where is my journal stored?", "On your device, and in your own private iCloud if you're signed in, so it syncs between your iPhone and iPad. We can't see it."),
