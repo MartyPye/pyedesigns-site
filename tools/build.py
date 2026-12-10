@@ -128,7 +128,7 @@ page("swingjournal", "SwingJournal, a private tennis journal", "SwingJournal is 
 about = f"""
 <div class="eyebrow">About</div>
 <h1>A small studio making focused apps</h1>
-<p class="lede">{LEGAL} designs, builds and publishes apps for iPhone and iPad. It was founded by Marty Pye.</p>
+<p class="lede">{COMPANY} is a small software studio founded by Marty Pye that makes thoughtful, focused apps for iPhone and iPad.</p>
 <div class="prose">
 <h2>What we believe</h2>
 <p>Good software does one thing well and stays out of your way. We'd rather make a small app that a group of people really relies on than a big one that tries to serve everyone.</p>
