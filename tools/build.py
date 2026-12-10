@@ -49,6 +49,7 @@ def page(path, title, desc, current, body):
 DETAILS = f"""<div class="card">
 <dl class="contact">
   <dt>Company</dt><dd>{LEGAL}</dd>
+  <dt>Founder</dt><dd>Marty Pye</dd>
   <dt>Business</dt><dd>Software development and App Store publishing</dd>
   <dt>Products</dt><dd><a href="https://{DOMAIN}/swingjournal/">SwingJournal</a> for iPhone and iPad</dd>
   <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
@@ -135,7 +136,7 @@ page("swingjournal", "SwingJournal, a private tennis journal", "SwingJournal is 
 about = f"""
 <div class="eyebrow">About</div>
 <h1>A small studio making focused apps</h1>
-<p class="lede">{LEGAL} designs, builds and publishes apps for iPhone and iPad.</p>
+<p class="lede">{LEGAL} designs, builds and publishes apps for iPhone and iPad. It was founded by Marty Pye.</p>
 <div class="prose">
 <h2>What we believe</h2>
 <p>Good software does one thing well and stays out of your way. We'd rather make a small app that a group of people really relies on than a big one that tries to serve everyone.</p>
